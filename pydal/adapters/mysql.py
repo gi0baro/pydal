@@ -11,9 +11,9 @@ class MySQL(SQLAdapter):
     support_distributed_transaction = True
 
     REGEX_URI = re.compile(
-        '^(?P<user>[^:@]+)(\:(?P<password>[^@]*))?@(?P<host>\[[^/]+\]|' +
-        '[^\:/]+)(\:(?P<port>[0-9]+))?/(?P<db>[^?]+)(\?set_encoding=' +
-        '(?P<charset>\w+))?$')
+        r'^(?P<user>[^:@]+)(\:(?P<password>[^@]*))?@(?P<host>\[[^/]+\]|' +
+        r'[^\:/]+)(\:(?P<port>[0-9]+))?/(?P<db>[^?]+)(\?set_encoding=' +
+        r'(?P<charset>\w+))?$')
 
     def _initialize_(self, do_connect):
         super(MySQL, self)._initialize_(do_connect)

@@ -9,9 +9,9 @@ class SAPDB(SQLAdapter):
     drivers = ('sapdb',)
 
     REGEX_URI = re.compile(
-        '^(?P<user>[^:@]+)(\:(?P<password>[^@]*))?@(?P<host>\[[^/]+\]|' +
-        '[^\:@]+)(\:(?P<port>[0-9]+))?/(?P<db>[^\?]+)' +
-        '(\?sslmode=(?P<sslmode>.+))?$')
+        r'^(?P<user>[^:@]+)(\:(?P<password>[^@]*))?@(?P<host>\[[^/]+\]|' +
+        r'[^\:@]+)(\:(?P<port>[0-9]+))?/(?P<db>[^\?]+)' +
+        r'(\?sslmode=(?P<sslmode>.+))?$')
 
     def _initialize_(self, do_connect):
         super(SAPDB, self)._initialize_(do_connect)

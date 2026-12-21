@@ -1,5 +1,10 @@
 # -*- coding: utf-8 -*-
 
+import subprocess
+import sys
+import tempfile
+import types
+
 from ._compat import unittest
 from ._adapt import DEFAULT_URI, drop, IS_MSSQL, IS_IMAP, IS_GAE, IS_TERADATA
 from pydal import DAL, Field
@@ -186,3 +191,29 @@ class TestNullAdapter(unittest.TestCase):
         self.assertIsInstance(db.no_table.aa, Field)
         self.assertIsInstance(db.no_table['aa'], Field)
         db.close()
+
+
+class TestImportWarnings(unittest.TestCase):
+
+    @unittest.skipIf(sys.version_info < (3, 12), "Requires Python 3.12+")
+    def test_pydal_import_has_no_syntax_warnings(self):
+        with tempfile.TemporaryDirectory() as cache:
+            result = subprocess.run(
+                [sys.executable, '-X', 'pycache_prefix=' + cache,
+                 '-W', 'error::SyntaxWarning', '-c', 'import pydal'],
+                capture_output=True, text=True,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_oracle_text_value_uses_bind_parameter(self):
+        from pydal.adapters.oracle import Oracle
+
+        class FieldType(str):
+            pass
+
+        field = types.SimpleNamespace(type=FieldType('text'), _rname='body')
+        adapter = types.SimpleNamespace(expand=lambda value, _: value)
+        params = {}
+        self.assertEqual(Oracle._build_value_for_insert(
+            adapter, field, 'example', params), ':body')
+        self.assertEqual(params, {':body': 'example'})
