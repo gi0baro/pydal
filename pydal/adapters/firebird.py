@@ -13,9 +13,9 @@ class FireBird(SQLAdapter):
     commit_on_alter_table = True
 
     REGEX_URI = re.compile(
-        '^(?P<user>[^:@]+)(\:(?P<password>[^@]*))?@(?P<host>\[[^/]+\]|' +
-        '[^\:/]+)(\:(?P<port>[0-9]+))?/(?P<db>.+?)' +
-        '(\?set_encoding=(?P<charset>\w+))?$')
+        r'^(?P<user>[^:@]+)(\:(?P<password>[^@]*))?@(?P<host>\[[^/]+\]|' +
+        r'[^\:/]+)(\:(?P<port>[0-9]+))?/(?P<db>.+?)' +
+        r'(\?set_encoding=(?P<charset>\w+))?$')
 
     def _initialize_(self, do_connect):
         super(FireBird, self)._initialize_(do_connect)
@@ -68,8 +68,8 @@ class FireBird(SQLAdapter):
 @adapters.register_for('firebird_embedded')
 class FireBirdEmbedded(FireBird):
     REGEX_URI = re.compile(
-        '^(?P<user>[^:@]+)(\:(?P<password>[^@]*))?@(?P<path>[^\?]+)' +
-        '(\?set_encoding=(?P<charset>\w+))?$')
+        r'^(?P<user>[^:@]+)(\:(?P<password>[^@]*))?@(?P<path>[^\?]+)' +
+        r'(\?set_encoding=(?P<charset>\w+))?$')
 
     def _initialize_(self, do_connect):
         super(FireBird, self)._initialize_(do_connect)
