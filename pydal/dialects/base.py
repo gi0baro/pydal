@@ -285,7 +285,7 @@ class SQLDialect(CommonDialect):
         if isinstance(term, Expression):
             return term
         term = term.replace('\\', '\\\\')
-        term = term.replace('%', '\%').replace('_', '\_')
+        term = term.replace('%', r'\%').replace('_', r'\_')
         return term
 
     def startswith(self, first, second, query_env={}):
@@ -318,7 +318,7 @@ class SQLDialect(CommonDialect):
                 second = Expression(
                     second.db,
                     self.concat('%', Expression(
-                        second.db, self.replace(second, ('%', '\%'),
+                        second.db, self.replace(second, ('%', r'\%'),
                             query_env=query_env)), '%'))
             else:
                 second = '%'+self._like_escaper_default(str(second))+'%'
@@ -328,7 +328,7 @@ class SQLDialect(CommonDialect):
                     second.db, self.concat('%|', Expression(
                         second.db, self.replace(Expression(
                             second.db, self.replace(
-                                second, ('%', '\%'), query_env)),
+                                second, ('%', r'\%'), query_env)),
                                 ('|', '||'))), '|%'))
             else:
                 second = str(second).replace('|', '||')
